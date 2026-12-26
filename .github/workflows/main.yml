@@ -1,0 +1,58 @@
+name: Mise à jour du calendrier
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+    - cron: "23 14 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: calendrier
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Relever la cote du lac
+        id: cote
+        continue-on-error: true
+        run: python3 scripts/niveau_lac.py
+
+      - name: Récupérer les animations (DATAtourisme)
+        id: anims
+        continue-on-error: true
+        env:
+          DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
+        run: python3 scripts/evenements.py
+
+      - name: Enregistrer les mises à jour
+        run: |
+          git config user.name "robot-chalet"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/niveau-lac.json site/evenements.json
+          git diff --cached --quiet || (git commit -m "Mise à jour (cote du lac, animations)" && git pull --rebase && git push)
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+      - name: Signaler les échecs
+        if: steps.cote.outcome == 'failure' || steps.anims.outcome == 'failure'
+        run: |
+          echo "::warning::Une mise à jour a échoué. Le site reste en ligne avec les dernières données."
