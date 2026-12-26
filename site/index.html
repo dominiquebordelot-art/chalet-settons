@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Chalet des Settons</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Rokkitt:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c2226);--ink:light-dark(#12292d,#eaf3f1);--soft:light-dark(#51686b,#a5bdbd);--line:light-dark(#cfdcda,#2b484c);--panel:light-dark(#e3efe9,#143338);--field:light-dark(#fff,#0c2226);--deep:#0f4c55;--red:#c8321f;--err:light-dark(#a82212,#ff9c8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rokkitt,Rockwell,Georgia,serif;line-height:1.05;margin:0}h2{font-size:28px}
+button,input{font:inherit;color:inherit}button{min-height:44px;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--field);padding:0 14px}
+:focus-visible{outline:3px solid #e8a13a;outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;background:#f3c9a4;color:#12292d;overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .in{position:relative;padding-block:26px 130px}
+h1{font-size:clamp(34px,6vw,52px)}header p{margin:8px 0 0;font-weight:600;max-width:44ch}
+@media(max-width:600px){header .in{padding-bottom:180px}}
+</style>
+<header>
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6cf"/><stop offset="1" stop-color="#f3b98d"/></linearGradient><linearGradient id="lac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9a9c"/><stop offset="1" stop-color="#0f4c55"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1200v300H0z"/><circle cx="800" cy="128" r="34" fill="#fff4df"/>
+<path fill="#a9b9a5" d="M0 178C150 130 290 160 430 150S720 120 880 150s220-10 320-20v80H0z"/>
+<path fill="#5f8a7c" d="M0 200C180 165 330 190 520 182s330-14 680-32v70H0z"/>
+<path fill="url(#lac)" d="M0 206h1200v94H0z"/>
+<path stroke="#fff4df" stroke-width="4" stroke-linecap="round" opacity=".6" d="M765 218h70M780 232h42M750 248h86M786 264h30"/>
+<path fill="#1d4a3f" d="M860 232c80-34 200-44 340-46v114H930c-20-30-50-50-70-68z"/>
+<g id="firs"></g>
+<path fill="#8a4b2a" d="M985 160h120v62H985z"/><path fill="#6d3820" d="M1105 160h34v62h-34z"/>
+<path stroke="#6d3820" stroke-width="2" d="M985 175h120M985 190h120M985 205h120"/>
+<path fill="#8a4b2a" d="M985 161l60-48 60 48z"/><path fill="#3b2a26" d="M972 168l73-62 10 0 34 0 62 58h-40l-66-50-64 54z"/>
+<path fill="#5a4a44" d="M1086 92h14v28h-14z"/>
+<path fill="#ffd98a" d="M1003 176h26v22h-26zM1061 176h26v22h-26zM1034 138h22v16h-22z"/><path fill="#c8321f" d="M995 176h8v22h-8zM1029 176h8v22h-8zM1053 176h8v22h-8zM1087 176h8v22h-8z"/>
+<path fill="#5a3a26" d="M850 236h100v6H850zM866 242h5v20h-5zM906 242h5v20h-5z"/>
+</svg>
+<div class="in"><h1>Chalet des Settons</h1><p id="now" aria-live="polite">Chargement des présences…</p></div>
+</header>
+<style>
+#eau{background:var(--deep);color:#fff}#eau .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding-block:14px}
+#eau .v{flex:1 1 260px;margin:0}#eau .v b{font:700 30px/1.1 Rokkitt,Rockwell,serif;margin-right:8px}#eau .v span{display:block;font-size:15px}
+#eau .bt{display:flex;gap:8px;flex-wrap:wrap}#eau button{background:none;border-color:#ffffff90}#eau #meteo{background:#fff;color:#12292d;font-weight:700}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0c2226b3}
+.dt button{flex:none}.dt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--panel);border-radius:12px;padding:16px}.now p{margin:0;font-size:15px}.now b{display:block;font:700 40px/1.1 Rokkitt,Rockwell,serif}.now .w{grid-column:1/-1;font-weight:600}
+.fl{display:inline-block;width:22px;height:22px;vertical-align:-5px}.fl path{fill:var(--red)}:root[data-theme=dark] .fl path{fill:#ff8a73}@media(prefers-color-scheme:dark){.fl path{fill:#ff8a73}}
+dialog table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}dialog th{text-align:left;font-size:14px;color:var(--soft)}dialog td,dialog th{padding:8px 6px 8px 0;border-bottom:1px solid var(--line)}dialog small{display:block;margin-top:12px;font-size:13px;color:var(--soft)}dialog a{color:inherit}dialog .lien{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+</style>
+<section id="eau" aria-label="Lac et météo"><div class="in"><p class="v"><b id="cote">Niveau du lac</b><span id="cotei">Chargement…</span></p><div class="bt"><button id="histo" hidden>Relevés du lac</button><button id="azba">AZBA</button><button id="meteo">Météo du lac</button></div></div></section>
+<dialog id="dm" aria-labelledby="dmt"><div class="dt"><h2 id="dmt">Météo du lac</h2><button data-x>Fermer</button></div><div id="mc" aria-live="polite"></div></dialog>
+<dialog id="da" aria-labelledby="dat"><div class="dt"><h2 id="dat">Vols militaires à basse altitude</h2><button data-x>Fermer</button></div>
+<p style="margin-top:0">Le lac est sous deux zones du réseau très basse altitude (RTBA). Pendant leurs créneaux d’activité (AZBA), des avions de chasse peuvent y passer très bas et très vite.</p>
+<table><thead><tr><th>Zone</th><th>Hauteur concernée</th></tr></thead><tbody><tr><td><b>R 45 B</b><br>Autunois</td><td>Du sol à 800 pieds (environ 240 m) au-dessus du sol</td></tr><tr><td><b>R 45 S3</b><br>Yonne</td><td>De 800 pieds au-dessus du sol au niveau de vol 65 (environ 2 000 m d’altitude)</td></tr></tbody></table>
+<p><a class="lien" href="https://www.sia.aviation-civile.gouv.fr/azbaEx/?lang=fr">Voir les créneaux sur la carte officielle</a></p>
+<p style="margin-bottom:0">Les créneaux du lendemain sont publiés à partir de 17 h, en heure UTC. <b id="utc"></b></p>
+<small>Avant de faire voler un drone ou tout autre appareil, vérifiez aussi les NOTAM : cette page ne remplace pas l’information aéronautique officielle. Limites des zones : Service de l’information aéronautique, données du 3 septembre 2026, Licence Ouverte.</small></dialog>
+<dialog id="dj" aria-labelledby="djt"><div class="dt"><h2 id="djt">Météo du jour</h2><button data-x>Fermer</button></div><div id="djc" aria-live="polite"></div></dialog>
+<dialog id="dn" aria-labelledby="dnt"><div class="dt"><h2 id="dnt">Relevés du lac</h2><button data-x>Fermer</button></div><div id="nc"></div></dialog>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;padding-block:28px 56px;align-items:start}
+form{background:var(--panel);border-radius:14px;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-column:2;grid-row:1}
+form>*{grid-column:1/-1}form .h{grid-column:auto}
+label{font-weight:600;font-size:15px;display:block}input{display:block;width:100%;height:46px;margin-top:4px;padding:0 10px;font-size:16px;font-weight:400;border:1px solid var(--soft);border-radius:8px;background:var(--field)}
+.lab{font-weight:600;font-size:15px;display:block;margin-bottom:6px}.tuiles{display:flex;flex-wrap:wrap;gap:8px}
+.tuile{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:2px solid var(--line);border-radius:999px;background:var(--field);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.tuile .pt{width:13px;height:13px;border-radius:50%;flex:none}.tuile.on{border-color:transparent}.tuile.on .pt{background:#fff!important}
+.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}button:disabled{opacity:.5;cursor:default}
+#msg{margin:0;font-size:15px}#msg.e{color:var(--err);font-weight:600}
+#cal{grid-column:1;grid-row:1/3}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}.top h2{flex:1 1 130px}.top h2::first-letter{text-transform:uppercase}.top .ar{width:44px;padding:0;font-size:22px;line-height:1}
+.wd,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.wd{color:var(--soft);font-weight:600;font-size:14px;text-align:center;padding-bottom:6px}
+.wk{border-top:1px solid var(--line);row-gap:3px;padding-bottom:0}
+.d{position:relative;grid-row:1/-1;border:0;border-radius:0;background:none;display:flex;justify-content:center;align-items:flex-start;padding:6px 0;height:100%}
+.d:not(:first-child){border-left:1px solid var(--line)}.d .num{width:26px;height:26px;line-height:26px;border-radius:50%;font-weight:600;font-size:15px;text-align:center}
+.d.o{color:var(--soft)}.d.o .num{font-weight:400}.d.t .num{background:var(--red);color:#fff}.d.s{background:var(--panel)}.d:hover{background:var(--panel)}
+.ic{position:absolute;top:3px;left:3px;width:17px;height:17px;z-index:1;cursor:pointer}.ic svg{width:100%;height:100%;display:block}
+.wnd{position:absolute;top:2px;right:2px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;line-height:1;font-weight:700;color:light-dark(#386fa4,#8fb8e0);z-index:1;cursor:pointer}.wnd svg{width:13px;height:13px}.wnd .fl path{fill:currentColor}
+.pb{position:absolute;bottom:3px;left:4px;display:flex;gap:3px;z-index:1;pointer-events:none}.pb i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}.pb .r{background:#ec3f8f}.pb .j{background:#f4bf1a}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--soft);align-items:center}.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.2)}.lg .r{background:#ec3f8f}.lg .j{background:#f4bf1a}
+@media(max-width:600px){.pb i{width:7px;height:7px}}
+.ev{min-height:24px;height:24px;border:0;background:var(--bg);font-size:12.5px;font-weight:600;padding:0 7px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;z-index:1;display:flex;align-items:center;gap:5px;box-shadow:inset 0 0 0 1.6px currentColor;color:#555;border-radius:0}
+.ev.l{border-radius:7px 0 0 7px;margin-left:3px}.ev.r{border-radius:0 7px 7px 0;margin-right:3px}.ev.l.r{border-radius:7px}
+.ev .ed{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.b{min-height:26px;height:26px;border:0;border-radius:0;color:#fff;font-size:13px;font-weight:600;padding:0 6px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;z-index:1}
+.b.l{border-radius:7px 0 0 7px;margin-left:3px}.b.r{border-radius:0 7px 7px 0;margin-right:3px}.b.l.r{border-radius:7px}
+.lv{position:absolute;bottom:3px;right:4px;font-size:11px;font-weight:700;color:light-dark(#0b6e78,#7fd0d6);z-index:1;pointer-events:none;white-space:nowrap}
+.n{position:absolute;bottom:3px;left:4px;font-size:11px;font-weight:600;color:var(--soft);z-index:1;pointer-events:none;white-space:nowrap}
+@media(max-width:600px){.ic{width:13px;height:13px;top:2px;left:2px}.wnd{font-size:8px}.wnd svg{width:10px;height:10px}.d .num{width:20px;height:20px;line-height:20px;font-size:13px}.lv{font-size:9px;bottom:2px;right:2px}.n{font-size:9px;bottom:2px;left:2px}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}form,#cal{grid-column:1;grid-row:auto}#cal .top{gap:6px}#cal h2{font-size:24px}#auj{padding:0 8px}#cal .top h2{flex-basis:100px}.b{padding:0 4px}}
+</style>
+<main class="in">
+<form id="f" autocomplete="off">
+<h2 id="ft">Indiquer ma venue</h2>
+<div class="champ"><span class="lab" id="glab">Qui vient ?</span><div class="tuiles" id="gens" role="group" aria-labelledby="glab"><button type="button" class="tuile" data-nom="Dominique" aria-pressed="false"><span class="pt" style="background:#0b6e78"></span>Dominique</button><button type="button" class="tuile" data-nom="Brigitte" aria-pressed="false"><span class="pt" style="background:#b3401f"></span>Brigitte</button><button type="button" class="tuile" data-nom="Jeanne-Marie" aria-pressed="false"><span class="pt" style="background:#6a4c93"></span>Jeanne-Marie</button><button type="button" class="tuile" data-nom="Emeline" aria-pressed="false"><span class="pt" style="background:#3d7034"></span>Emeline</button><button type="button" class="tuile" data-nom="Quentin" aria-pressed="false"><span class="pt" style="background:#2f5da8"></span>Quentin</button></div></div>
+<label class="h">Arrivée<input id="deb" type="date" required></label>
+<label class="h">Départ<input id="fin" type="date" required></label>
+<label>Nombre de personnes<input id="nb" type="number" inputmode="numeric" min="1" max="50" value="1" required></label>
+<label>Remarque (facultatif)<input id="note" maxlength="140" placeholder="Arrivée tardive, chien, courses…"></label>
+<button class="go" id="ok" disabled>Ajouter mes dates</button>
+<button type="button" class="h" id="annul" hidden>Annuler</button><button type="button" class="h" id="suppr" hidden>Supprimer</button>
+<p id="msg" role="status">Vous pouvez aussi toucher le jour d’arrivée puis le jour de départ dans le calendrier.</p>
+</form>
+<section id="cal" aria-label="Calendrier">
+<div class="top"><h2 id="mois"></h2><button id="auj">Aujourd’hui</button><button class="ar" id="prec" aria-label="Mois précédent">‹</button><button class="ar" id="suiv" aria-label="Mois suivant">›</button></div>
+<div class="wd"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+<div id="grid"></div>
+<div class="lg"><span><i class="r"></i>Ordures ménagères (sac rose)</span><span><i class="j"></i>Emballages et papiers (sac jaune)</span><span>Biodéchets à chaque passage</span></div>
+</section>
+</main>
+<style>
+#liste{background:var(--deep);color:#fff;padding-block:32px 48px}#liste .top button{background:none;border-color:#ffffff80}
+ul{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #ffffff38}
+li i{width:14px;height:38px;border-radius:4px;border:1px solid #ffffff90}li b{font-size:18px;overflow-wrap:anywhere}li p{margin:0;overflow-wrap:anywhere}li button{background:none;border-color:#ffffff80}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:420px;background:#12292d;color:#fff;border:1px solid #ffffff60;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}#toast button{background:#fff;color:#12292d;font-weight:700}
+#anims{background:var(--panel)}#anims .in{padding-block:28px 48px}
+#anims form{grid-column:auto;grid-row:auto;background:var(--field);max-width:580px}
+select{display:block;width:100%;height:46px;margin-top:4px;padding:0 10px;font-size:16px;border:1px solid var(--soft);border-radius:8px;background:var(--field);color:inherit}
+#amsg{margin:0;font-size:15px}#amsg.e{color:var(--err);font-weight:600}
+#aleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:13px;color:var(--soft);align-items:center}#aleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#anims ul{margin-top:14px}#anims li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+#anims li i{width:14px;height:38px;border-radius:4px}#anims li b{font-size:17px;overflow-wrap:anywhere}#anims li p{margin:0;color:var(--soft);overflow-wrap:anywhere}
+#anims li button{background:var(--field);border:1px solid var(--soft);color:inherit}#anims li .src{font-size:12px;color:var(--soft);white-space:nowrap;align-self:center}
+</style>
+<section id="liste"><div class="in"><div class="top"><h2>Prochains séjours</h2><button id="passes" aria-pressed="false">Voir les séjours passés</button><button id="copie">Copier le récapitulatif</button></div><ul id="ul"></ul></div></section>
+<section id="anims" aria-label="Animations"><div class="in">
+<div class="top"><h2>Animations autour du lac</h2><button id="apasses" aria-pressed="false">Voir les animations passées</button></div>
+<form id="af" autocomplete="off">
+<label class="h">Type<select id="atype"><option value="foire">Foire ou salon</option><option value="broc">Brocante ou vide-grenier</option><option value="marche">Marché</option><option value="fete">Fête ou festival</option></select></label>
+<label class="h">Date<input id="adeb" type="date" required></label>
+<label class="h">Fin (si plusieurs jours)<input id="afin" type="date"></label>
+<label>Titre<input id="atitre" maxlength="80" required placeholder="Vide-grenier de Montsauche…"></label>
+<label>Lieu (facultatif)<input id="alieu" maxlength="80" placeholder="Montsauche, Moux-en-Morvan…"></label>
+<button class="go" id="aok" disabled>Ajouter l’animation</button>
+<button type="button" class="h" id="aannul" hidden>Annuler</button><button type="button" class="h" id="asuppr" hidden>Supprimer</button>
+<p id="amsg" role="status">Ajoutez les foires, brocantes, marchés et fêtes que vous repérez autour du lac.</p>
+</form>
+<div id="aleg"></div>
+<p id="acredit" hidden style="margin:10px 0 0;font-size:12.5px;color:var(--soft)"></p>
+<ul id="aul"></ul>
+</div></section>
+<div id="toast" role="status" hidden><span></span><button id="undo">Rétablir</button></div>
+<script id="poub0" type="application/json">{"2027-01-04":"R","2027-01-11":"J","2027-01-18":"R","2027-01-25":"J","2027-02-01":"R","2027-02-08":"J","2027-02-15":"R","2027-02-22":"J","2027-03-01":"R","2027-03-08":"J","2027-03-15":"R","2027-03-22":"J","2027-03-30":"R","2027-04-05":"J","2027-04-12":"R","2027-04-19":"J","2027-04-26":"R","2027-05-03":"J","2027-05-10":"R","2027-05-14":"J","2027-05-24":"R","2027-05-31":"J","2027-06-07":"R","2027-06-14":"J","2027-06-21":"R","2027-06-28":"J","2027-07-05":"J","2027-07-12":"RJ","2027-07-19":"J","2027-07-26":"RJ","2027-08-02":"J","2027-08-09":"RJ","2027-08-16":"J","2027-08-23":"RJ","2027-08-30":"J","2027-09-06":"J","2027-09-13":"R","2027-09-20":"J","2027-09-27":"R","2027-10-04":"J","2027-10-11":"R","2027-10-18":"J","2027-10-25":"R","2027-11-02":"J","2027-11-08":"R","2027-11-15":"J","2027-11-22":"R","2027-11-29":"J","2027-12-06":"R","2027-12-13":"J","2027-12-20":"R","2027-12-27":"J"}</script>
+<script id="niv0" type="application/json">{
+  "releves": [
+    {"date": "2026-08-03", "heure": "07h00", "cote": 15.51, "objectif": -138, "moyenne": -76},
+    {"date": "2026-09-02", "cote": 15.04, "moyenne": -85},
+    {"date": "2026-12-18", "heure": "07h00", "cote": 14.7, "objectif": -33, "moyenne": -27}
+  ]
+}</script>
+<script src="config.js"></script>
+<script>
+{
+// Le code secret se trouve dans le lien, après le #. Il n'est pas écrit dans ce fichier.
+function ouvreBase(){
+ const base=(typeof ADRESSE_BASE==='string'?ADRESSE_BASE:'').trim().replace(/\/+$/,''),code=location.hash.slice(1);
+ if(!base)throw 'Configuration à terminer : l’adresse de la base Firebase n’est pas renseignée dans config.js.';
+ if(!/^[\w-]{16,}$/.test(code))throw 'Lien incomplet. Utilisez le lien entier que vous avez reçu, avec la partie après le #.';
+ const root=base+'/chalets/'+code,gen=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+ const coll=name=>{const url=root+'/'+name;
+  const req=async(id,method,data)=>{const r=await fetch(url+'/'+id+'.json',{method,body:data?JSON.stringify(data):undefined});if(!r.ok)throw{code:r.status===401||r.status===403?'refus':'panne'}};
+  const ref=id=>({set:d=>req(id,'PUT',d),delete:()=>req(id,'DELETE')});
+  return{doc:id=>ref(id||gen()),onSnapshot(next,ko){
+   let etat={};const es=new EventSource(url+'.json');
+   const pose=(chemin,v)=>{const k=chemin.split('/').filter(Boolean);if(!k.length){etat=v||{};return}let o=etat;for(const x of k.slice(0,-1))o=o[x]??={};if(v===null)delete o[k.at(-1)];else o[k.at(-1)]=v};
+   const envoie=()=>next({docs:Object.entries(etat).filter(([,d])=>d&&typeof d==='object').map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
+   es.addEventListener('put',e=>{const m=JSON.parse(e.data);pose(m.path,m.data);envoie()});
+   es.addEventListener('patch',e=>{const m=JSON.parse(e.data);for(const[k,v]of Object.entries(m.data))pose(m.path+'/'+k,v);envoie()});
+   for(const nm of['cancel','auth_revoked'])es.addEventListener(nm,()=>{es.close();ko()});
+   es.onerror=()=>{if(es.readyState===2)ko()};
+  }}};
+ return{doc:p=>{const q=p.indexOf('/');return coll(p.slice(0,q)).doc(p.slice(q+1))},collection:name=>coll(name)};
+}
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('firs').innerHTML=[[930,226,62],[960,216,84],[1150,214,120],[1180,220,90],[1122,206,70],[470,206,30],[492,206,42],[330,206,34],[350,206,44],[372,206,30]].map(([x,y,h],i)=>`<path fill="${i%2?'#163d34':'#24584a'}" d="M${x} ${y-h}l${h*.17} ${h*.36}h-${h*.07}l${h*.13} ${h*.28}h-${h*.07}l${h*.14} ${h*.28}h-${h*.6}l${h*.14}-${h*.28}h-${h*.07}l${h*.13}-${h*.28}h-${h*.07}z"/>`).join('');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+ dt=s=>{const[a,m,j]=s.split('-').map(Number);return new Date(a,m-1,j)},add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),
+ court=s=>dt(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',...(dt(s).getFullYear()!==new Date().getFullYear()&&{year:'numeric'})}),
+ pers=n=>n+(n>1?' personnes':' personne'),dates=r=>r.deb===r.fin?'le '+court(r.deb):'du '+court(r.deb)+' au '+court(r.fin);
+const mt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m';
+const COL=['#0b6e78','#b3401f','#6a4c93','#3d7034','#a12a5e','#2f5da8','#8a5a00','#4d5b63'];
+let niv={},nia=[],wx={},meteoCache=null,choisi="",db=null,rows=[],ready=false,edit=null,pick=false,past=false,gone=null,tt=0,busy=false,m=new Date();m=new Date(m.getFullYear(),m.getMonth(),1);
+let evs=[],autoEvs=[],editEv=null,busyEv=false,apast=false;
+const cle=n=>n.trim().toLocaleLowerCase('fr');
+const COULEURS={'dominique':'#0b6e78','brigitte':'#b3401f','jeanne-marie':'#6a4c93','emeline':'#3d7034','quentin':'#2f5da8'};
+const couleur=n=>COULEURS[cle(n)]||COL[Math.max(0,[...new Set([...rows].sort((a,b)=>a.cree-b.cree).map(r=>cle(r.nom)))].indexOf(cle(n)))%COL.length];
+const poub=(()=>{try{return JSON.parse(document.getElementById('poub0').textContent)}catch{return{}}})();
+function choisir(n){choisi=n||'';for(const b of document.querySelectorAll('.tuile')){const on=b.dataset.nom===choisi;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.style.background=on?couleur(b.dataset.nom):'';b.style.color=on?'#fff':''}}
+const say=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'e':''};
+const erreur=e=>say(e?.code==='refus'?'Enregistrement refusé. Vérifiez que vous utilisez le lien complet.':'Enregistrement impossible pour le moment. Vérifiez la connexion et réessayez.',true);
+const R=n=>Math.round(Number(n));
+const niveauLe=x=>{let v=null;for(const r of nia){if(r.date<=x)v=r.cote;else break}return v};
+const IC=c=>{const g=q=>`<svg viewBox="0 0 24 24" aria-hidden="true">${q}</svg>`,soleil='<circle cx="12" cy="12" r="5.5" fill="#f3a712"/><g stroke="#f3a712" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.2 4.2l2 2M17.8 17.8l2 2M19.8 4.2l-2 2M6.2 17.8l-2 2"/></g>',nuage='<path d="M7 19h10a4.5 4.5 0 0 0 .3-9A6.5 6.5 0 0 0 5 11.5 4 4 0 0 0 7 19z" fill="#8b9aa7"/>',eclair='<circle cx="9" cy="8" r="3.6" fill="#f3a712"/><g stroke="#f3a712" stroke-width="1.5" stroke-linecap="round"><path d="M9 1.5v1.8M2.5 8h1.8M4 3l1.2 1.2"/></g><path d="M8 20h9a4 4 0 0 0 .3-8A5.6 5.6 0 0 0 6.5 13 3.5 3.5 0 0 0 8 20z" fill="#9fb0bd"/>',brume='<g stroke="#9aa7b2" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h18M5 12h14M4 17h16"/></g>',pluie='<path d="M7 14h10a4.2 4.2 0 0 0 .3-8.4A6 6 0 0 0 5.2 7 3.7 3.7 0 0 0 7 14z" fill="#8b9aa7"/><g stroke="#2f80c4" stroke-width="2" stroke-linecap="round"><path d="M8 17l-1 4M13 17l-1 4M18 17l-1 4"/></g>',neige='<path d="M7 14h10a4.2 4.2 0 0 0 .3-8.4A6 6 0 0 0 5.2 7 3.7 3.7 0 0 0 7 14z" fill="#8b9aa7"/><g fill="#5a9bd4"><circle cx="8" cy="19" r="1.4"/><circle cx="13" cy="19" r="1.4"/><circle cx="18" cy="19" r="1.4"/></g>',orage='<path d="M7 13h10a4.2 4.2 0 0 0 .3-8.4A6 6 0 0 0 5.2 6 3.7 3.7 0 0 0 7 13z" fill="#8b9aa7"/><path d="M13 13l-5 7h3l-1 4 5-7h-3l1-4z" fill="#f3a712"/>';return g(c<=1?soleil:c==2?eclair:c==3?nuage:[45,48].includes(c)?brume:[56,57,66,67,71,73,75,77,85,86].includes(c)?neige:[95,96,99].includes(c)?orage:pluie)};
+function calendrier(){
+ $('mois').textContent=m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ const AE=allEv(),auj=iso(new Date()),a=$('deb').value,z=$('fin').value||a;let d=add(m,-((m.getDay()+6)%7)),h='';
+ do{const j=[...Array(7)].map((_,i)=>iso(add(d,i))),lanes=[],bars=[],elanes=[],ebars=[];
+  for(const r of rows.filter(r=>r.deb<=j[6]&&r.fin>=j[0])){const s=r.deb<j[0]?0:j.indexOf(r.deb),e=r.fin>j[6]?6:j.indexOf(r.fin);let k=lanes.findIndex(x=>x<s);if(k<0)k=lanes.length;lanes[k]=e;
+   bars.push(`<button class="b${r.deb>=j[0]?' l':''}${r.fin<=j[6]?' r':''}" data-id="${esc(r.id)}" title="${esc(r.nom+', '+dates(r)+', '+pers(r.nb))}" aria-label="${esc(r.nom+', '+dates(r)+', '+pers(r.nb))}" style="grid-column:${s+1}/${e+2};grid-row:${k+2};background:${couleur(r.nom)}">${esc(r.nom)}</button>`)}
+  for(const v of AE.filter(v=>v.deb<=j[6]&&v.fin>=j[0])){const s=v.deb<j[0]?0:j.indexOf(v.deb),e2=v.fin>j[6]?6:j.indexOf(v.fin);let k=elanes.findIndex(x=>x<s);if(k<0)k=elanes.length;elanes[k]=e2;
+   const lab=tlab(v.type)+' : '+v.titre+' ('+(v.deb===v.fin?court(v.deb):'du '+court(v.deb)+' au '+court(v.fin))+(v.lieu?', '+v.lieu:'')+')';
+   ebars.push(`<button class="ev${v.deb>=j[0]?' l':''}${v.fin<=j[6]?' r':''}" data-ev="${esc(v.id)}" title="${esc(lab)}" aria-label="${esc(lab)}" style="color:${tcol(v.type)};grid-column:${s+1}/${e2+2};grid-row:${lanes.length+k+2}">${v.deb>=j[0]?'<span class="ed"></span>':''}${esc(v.titre)}</button>`)}
+  const L=Math.max(lanes.length+elanes.length,1);
+  h+=`<div class="wk" style="grid-template-rows:38px repeat(${L},26px) 22px">`+j.map((x,i)=>{const t=rows.reduce((n,r)=>r.deb<=x&&r.fin>=x?n+r.nb:n,0),w=wx[x],cv=niveauLe(x),pb=poub[x];return `<button class="d${dt(x).getMonth()!==m.getMonth()?' o':''}${x===auj?' t':''}${a&&x>=a&&x<=z?' s':''}" data-d="${x}" style="grid-column:${i+1}" aria-label="${esc(dt(x).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+(t?', '+pers(t):'')+(w?', ciel '+(CIEL[w.code]||'').toLowerCase()+', vent '+R(w.wmax)+' km/h':'')+(cv!=null?', niveau du lac '+mt(cv):'')+(pb?', collecte '+[pb.includes('R')?'sac rose':'',pb.includes('J')?'sac jaune':''].filter(Boolean).join(' et ')+' et bio':''))}">${w?`<span class="ic" title="Météo du jour">${IC(w.code)}</span><span class="wnd" title="Météo du jour">${fleche(w.wdir)}${R(w.wmax)}</span>`:''}<span class="num">${dt(x).getDate()}</span>${cv!=null?`<span class="lv">${mt(cv)}</span>`:''}${pb?`<span class="pb">${pb.includes('R')?'<i class="r"></i>':''}${pb.includes('J')?'<i class="j"></i>':''}</span>`:''}</button>`}).join('')+bars.join('')+ebars.join('')+'</div>';
+  d=add(d,7)}while(d.getMonth()===m.getMonth());
+ $('grid').innerHTML=h}
+function liste(){
+ const auj=iso(new Date()),v=rows.filter(r=>past?r.fin<auj:r.fin>=auj);if(past)v.reverse();
+ $('ul').innerHTML=v.map(r=>`<li><i style="background:${couleur(r.nom)}"></i><div><b>${esc(r.nom)}</b><p>${esc(dates(r)+', '+pers(r.nb))}</p>${r.note?`<p>${esc(r.note)}</p>`:''}</div><button data-id="${esc(r.id)}" aria-label="Modifier le séjour de ${esc(r.nom)}">Modifier</button></li>`).join('')||`<li style="display:block">${!ready?'Les séjours s’afficheront ici.':past?'Aucun séjour passé.':'Personne n’est encore inscrit. Ajoutez les premières dates !'}</li>`;
+ document.querySelector('#liste h2').textContent=past?'Séjours passés':'Prochains séjours';$('passes').textContent=past?'Voir les prochains séjours':'Voir les séjours passés';$('passes').setAttribute('aria-pressed',past);
+ if(ready){const la=rows.filter(r=>r.deb<=auj&&r.fin>=auj),pro=rows.find(r=>r.deb>auj);$('now').textContent=la.length?'Aujourd’hui au chalet : '+la.map(r=>r.nom).join(', '):pro?'Chalet libre aujourd’hui. Prochaine arrivée : '+pro.nom+', '+court(pro.deb):'Chalet libre aujourd’hui, aucune arrivée prévue'}}
+const tout=()=>{calendrier();liste()};
+function mode(){$('ft').textContent=edit?'Modifier le séjour':'Indiquer ma venue';$('ok').textContent=edit?'Enregistrer':'Ajouter mes dates';$('annul').hidden=$('suppr').hidden=!edit;$('ok').disabled=$('suppr').disabled=!ready||busy}
+function vide(){edit=null;pick=false;$('deb').value=$('fin').value=$('note').value='';$('fin').min='';mode();calendrier()}
+function ouvre(id){const r=rows.find(r=>r.id===id);if(!r)return;edit=id;pick=false;choisir(r.nom);$('deb').value=r.deb;$('fin').min=r.deb;$('fin').value=r.fin;$('nb').value=r.nb;$('note').value=r.note||'';say('Changez les informations puis enregistrez.');mode();calendrier();$('f').scrollIntoView({block:'nearest'})}
+const corps=r=>({nom:r.nom,deb:r.deb,fin:r.fin,nb:r.nb,note:r.note||'',cree:r.cree});
+async function ecrit(fn){busy=true;mode();try{await fn();return true}catch(e){erreur(e);return false}finally{busy=false;mode()}}
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(!ready||busy)return;
+ const r={nom:choisi,deb:$('deb').value,fin:$('fin').value,nb:Math.max(1,parseInt($('nb').value)||1),note:$('note').value.trim(),cree:rows.find(r=>r.id===edit)?.cree||Date.now()};
+ if(!r.nom)return say('Choisissez d’abord une personne.',true);if(r.fin<r.deb)return say('Le départ doit être après l’arrivée.',true);
+ const was=edit,ref=was?db.doc('sejours/'+was):db.collection('sejours').doc();
+ if(await ecrit(()=>ref.set(corps(r)))){try{localStorage.setItem('chalet-nom',r.nom)}catch{}const d=dt(r.deb);m=new Date(d.getFullYear(),d.getMonth(),1);vide();say((was?'Séjour modifié : ':'C’est noté : ')+r.nom+', '+dates(r))}});
+$('annul').onclick=()=>{vide();say('Modification annulée.')};
+$('suppr').onclick=async()=>{const r=rows.find(r=>r.id===edit);if(!r)return vide();if(await ecrit(()=>db.doc('sejours/'+r.id).delete())){gone=r;vide();say('');$('toast').firstElementChild.textContent='Séjour de '+r.nom+' supprimé';$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,10000)}};
+$('undo').onclick=async()=>{$('toast').hidden=true;if(gone&&await ecrit(()=>db.doc('sejours/'+gone.id).set(corps(gone))))say('Séjour rétabli.')};
+$('grid').onclick=e=>{const b=e.target.closest('.b'),ev=e.target.closest('.ev'),d=e.target.closest('.d');if(ev)return ouvreAnim(ev.dataset.ev);if(b)return ouvre(b.dataset.id);if((e.target.closest('.ic')||e.target.closest('.wnd'))&&d)return ouvreJour(d.dataset.d);if(!d)return;const x=d.dataset.d;
+ if(pick&&x>=$('deb').value){$('fin').value=x;pick=false;say('Dates choisies : '+dates({deb:$('deb').value,fin:x})+'. Complétez puis validez.');$('f').scrollIntoView({block:'nearest'})}else{$('deb').value=x;$('fin').min=x;$('fin').value='';pick=true;say('Arrivée '+court(x)+'. Touchez maintenant le jour de départ.')}calendrier();$('grid').querySelector(`[data-d="${x}"]`)?.focus({preventScroll:true})};
+$('ul').onclick=e=>{const b=e.target.closest('button');if(b)ouvre(b.dataset.id)};
+$('gens').onclick=e=>{const b=e.target.closest('.tuile');if(b)choisir(b.dataset.nom)};
+$('deb').onchange=()=>{pick=false;$('fin').min=$('deb').value;if(!$('fin').value||$('fin').value<$('deb').value)$('fin').value=$('deb').value;calendrier()};$('fin').onchange=()=>{pick=false;calendrier()};
+$('prec').onclick=()=>{m=new Date(m.getFullYear(),m.getMonth()-1,1);calendrier()};$('suiv').onclick=()=>{m=new Date(m.getFullYear(),m.getMonth()+1,1);calendrier()};
+$('auj').onclick=()=>{const d=new Date();m=new Date(d.getFullYear(),d.getMonth(),1);calendrier()};$('passes').onclick=()=>{past=!past;liste()};
+$('copie').onclick=async()=>{const t=iso(new Date()),v=rows.filter(r=>r.fin>=t);let ok='Copié';try{await navigator.clipboard.writeText('Chalet des Settons\n'+(v.map(r=>'- '+r.nom+' : '+dates(r)+', '+pers(r.nb)+(r.note?' ('+r.note+')':'')).join('\n')||'Aucun séjour prévu'))}catch{ok='Copie impossible'}$('copie').textContent=ok;setTimeout(()=>$('copie').textContent='Copier le récapitulatif',2000)};
+async function start(){
+ try{choisir(localStorage.getItem('chalet-nom')||'')}catch{}
+ mode();tout();
+ const lent=setTimeout(()=>{if(!ready){$('now').textContent='Les présences ne sont pas encore accessibles.';say('La connexion prend plus de temps que prévu. Vérifiez votre connexion internet.',true)}},10000);
+ const perdu=t=>{clearTimeout(lent);ready=false;$('now').textContent='Présences indisponibles';say(t,true);mode()};
+ try{db=ouvreBase()}catch(e){return perdu(typeof e==='string'?e:'La page n’a pas pu démarrer.')}
+ db.collection('sejours').onSnapshot(q=>{
+  rows=q.docs.map(d=>({id:d.id,...d.data()})).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.deb)&&/^\d{4}-\d\d-\d\d$/.test(r.fin)&&r.fin>=r.deb).map(r=>({...r,nom:String(r.nom||'Sans nom'),nb:Math.max(1,Number(r.nb)||1),cree:Number(r.cree)||0})).sort((a,b)=>a.deb<b.deb?-1:a.deb>b.deb?1:a.cree-b.cree);
+  if(!q.metadata.fromCache){clearTimeout(lent);if(!ready){ready=true;modeAnim();if($('msg').className==='e')say('Vous pouvez aussi toucher le jour d’arrivée puis le jour de départ dans le calendrier.')}}
+  if(ready&&edit&&!rows.some(r=>r.id===edit)&&!busy){edit=null;say('Ce séjour vient d’être supprimé par quelqu’un d’autre.',true)}
+  if(!busy)mode();tout()},()=>perdu('Accès aux présences impossible. Vérifiez que vous utilisez le lien complet, puis rechargez la page.'));abonneAnims()}
+// --- Niveau du lac : relevés de la préfecture de la Nièvre, enregistrés par le robot dans niveau-lac.json
+const PREF='https://www.nievre.gouv.fr/Actualites/Barrage-des-Settons/Suivi-des-cotes-lac-lac-des-Settons';
+const ecart=(n,q)=>Number.isFinite(n)?(n?Math.abs(n)+' cm '+(n<0?'sous ':'au-dessus de ')+q:'égal à '+q):'';
+function lire(j){return(j&&j.releves||[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isFinite(x.cote)).sort((a,b)=>a.date<b.date?-1:1)}
+function rendNiveau(l){niv=Object.fromEntries(l.map(x=>[x.date,x]));nia=l;const d=l.at(-1);
+ $('cote').textContent='Lac à '+mt(d.cote);$('cotei').textContent=['Relevé du '+dt(d.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),ecart(d.objectif,'l’objectif'),ecart(d.moyenne,'la moyenne')].filter(Boolean).join(', ');
+ const v=l.slice(-60).reverse();
+ $('nc').innerHTML='<table><thead><tr><th>Jour</th><th>Cote</th><th>Évolution</th></tr></thead><tbody>'+v.map((x,i)=>{const p=l[l.length-2-i],e=p?Math.round((x.cote-p.cote)*100):null;return `<tr><td>${esc(court(x.date))}</td><td>${mt(x.cote)}</td><td>${e===null?'':e===0?'stable':(e>0?'+':'−')+Math.abs(e)+' cm'}</td></tr>`}).join('')+`</tbody></table><small>L’évolution est calculée depuis le relevé précédent. Source : <a href="${PREF}">préfecture de la Nièvre</a>, licence Etalab 2.0.</small>`;
+ $('histo').hidden=false;calendrier()}
+async function niveau(){let seed=[];try{seed=lire(JSON.parse(document.getElementById('niv0').textContent))}catch{}if(seed.length)rendNiveau(seed);try{const q=await fetch('niveau-lac.json',{cache:'no-cache'});if(!q.ok)throw 0;const l=lire(await q.json());if(l.length)rendNiveau(l);else if(!seed.length)throw 0}catch{if(!seed.length)$('cotei').innerHTML=`Relevé indisponible ici. <a style="color:inherit" href="${PREF}">Voir le site de la préfecture</a>`}}
+// --- Météo : Open-Meteo, sans clé, usage non commercial
+const CIEL={0:'Ciel dégagé',1:'Plutôt dégagé',2:'Partiellement nuageux',3:'Couvert',45:'Brouillard',48:'Brouillard givrant',51:'Bruine légère',53:'Bruine',55:'Forte bruine',56:'Bruine verglaçante',57:'Bruine verglaçante',61:'Pluie faible',63:'Pluie',65:'Forte pluie',66:'Pluie verglaçante',67:'Pluie verglaçante',71:'Neige faible',73:'Neige',75:'Forte neige',77:'Neige en grains',80:'Averses faibles',81:'Averses',82:'Fortes averses',85:'Averses de neige',86:'Fortes averses de neige',95:'Orage',96:'Orage avec grêle',99:'Orage avec forte grêle'};
+const VENT=['nord','nord-est','est','sud-est','sud','sud-ouest','ouest','nord-ouest'],COURT=['N','NE','E','SE','S','SO','O','NO'],sec=d=>Math.round(d/45)%8;
+const fleche=d=>`<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(${(Number(d)+180)%360} 12 12)" d="M12 2l7 9h-4.5v11h-5V11H5z"/></svg>`;
+let meteoAt=0;
+async function chargeMeteo(force){if(meteoCache&&!force&&Date.now()-meteoAt<18e5)return meteoCache;try{const p=new URLSearchParams({latitude:47.18,longitude:4.06,timezone:'Europe/Paris',forecast_days:16,current:'temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m',daily:'weather_code,temperature_2m_min,temperature_2m_max,wind_speed_10m_max,wind_direction_10m_dominant'});const q=await fetch('https://api.open-meteo.com/v1/forecast?'+p,{signal:AbortSignal.timeout(12000)});if(!q.ok)throw 0;const j=await q.json();if(!j.daily||!j.daily.time)throw 0;meteoCache=j;meteoAt=Date.now();wx={};j.daily.time.forEach((t,i)=>{wx[t]={code:j.daily.weather_code[i],wmax:j.daily.wind_speed_10m_max[i],wdir:j.daily.wind_direction_10m_dominant[i]}});calendrier();return j}catch{return null}}
+async function ouvreJour(x){
+ $('djt').textContent='Météo — '+dt(x).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ $('djc').textContent='Chargement de la météo…';$('dj').showModal();
+ const j=await chargeMeteo();
+ if(!j){$('djc').innerHTML='<p>La météo n’a pas pu être chargée pour le moment.</p>';return}
+ const d=j.daily,i=d.time.indexOf(x);
+ if(i<0){$('djc').innerHTML='<p>Prévision indisponible pour ce jour (au-delà d’une quinzaine de jours).</p>';return}
+ const o=VENT[sec(d.wind_direction_10m_dominant[i])],auj=iso(new Date());
+ let html=`<div class="now"><p>Température<b>${R(d.temperature_2m_min[i])} à ${R(d.temperature_2m_max[i])} °C</b>${CIEL[d.weather_code[i]]||''}</p><p>Vent<b>${R(d.wind_speed_10m_max[i])}<span style="font-size:22px"> km/h</span></b>au plus fort</p><p class="w">${fleche(d.wind_direction_10m_dominant[i])} Vent ${/^[eo]/.test(o)?'d’':'de '}${o} (${R(d.wind_direction_10m_dominant[i])}°)</p></div>`;
+ if(x===auj){const c=j.current;html+=`<p style="margin-top:12px;font-size:15px">En ce moment : ${R(c.temperature_2m)} °C, vent ${R(c.wind_speed_10m)} km/h, rafales ${R(c.wind_gusts_10m)} km/h.</p>`}
+ html+=`<small>Prévision pour le lac des Settons. La flèche montre vers où souffle le vent. Données <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0.</small>`;
+ $('djc').innerHTML=html}
+async function meteo(){$('mc').textContent='Chargement de la météo…';const j=await chargeMeteo();if(!j){$('mc').innerHTML='<p>La météo ne répond pas pour le moment.</p><button id="re">Réessayer</button>';document.getElementById('re').onclick=()=>meteo();return}const c=j.current,d=j.daily,o=VENT[sec(c.wind_direction_10m)];
+ $('mc').innerHTML=`<div class="now"><p>Température<b>${R(c.temperature_2m)} °C</b>${CIEL[c.weather_code]||''}</p><p>Vent<b>${R(c.wind_speed_10m)}<span style="font-size:22px"> km/h</span></b>Rafales ${R(c.wind_gusts_10m)} km/h</p><p class="w">${fleche(c.wind_direction_10m)} Vent ${/^[eo]/.test(o)?'d’':'de '}${o} (${R(c.wind_direction_10m)}°)</p></div><table><thead><tr><th>Jour</th><th>Temp.</th><th>Vent max.</th><th>Direction</th></tr></thead><tbody>${d.time.slice(0,7).map((t,i)=>`<tr><td>${esc(dt(t).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'}))}<br><span style="font-size:13px">${CIEL[d.weather_code[i]]||''}</span></td><td>${R(d.temperature_2m_min[i])} à ${R(d.temperature_2m_max[i])} °C</td><td>${R(d.wind_speed_10m_max[i])} km/h</td><td>${fleche(d.wind_direction_10m_dominant[i])} ${COURT[sec(d.wind_direction_10m_dominant[i])]}</td></tr>`).join('')}</tbody></table><small>Estimation de ${esc(c.time.slice(11,16).replace(':','h'))} pour le lac des Settons. La flèche montre vers où souffle le vent, le texte d’où il vient. Données <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0.</small>`}
+$('meteo').onclick=()=>{$('dm').showModal();meteo()};$('histo').onclick=()=>$('dn').showModal();
+$('azba').onclick=()=>{const h=-new Date(new Date().toLocaleString('en-US',{timeZone:'UTC'})).getTime()+new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})).getTime(),n=Math.round(h/36e5);$('utc').textContent='En ce moment, ajoutez '+n+' h pour obtenir l’heure française.';$('da').showModal()};
+for(const x of[$('dm'),$('dj'),$('dn'),$('da')])x.onclick=e=>{if(e.target===x||e.target.closest('[data-x]'))x.close()};
+// --- Animations (foires, brocantes, marchés, fêtes) : saisie manuelle partagée
+const TYPES={foire:{l:'Foire ou salon',c:'#b45309'},broc:{l:'Brocante ou vide-grenier',c:'#7c3aed'},marche:{l:'Marché',c:'#0e7490'},fete:{l:'Fête ou festival',c:'#db2777'}};
+function allEv(){return evs.concat(autoEvs)}
+function tcol(t){return TYPES[t]?TYPES[t].c:'#555'}
+function tlab(t){return TYPES[t]?TYPES[t].l:'Animation'}
+const sayA=(t,e)=>{$('amsg').textContent=t;$('amsg').className=e?'e':''};
+$('aleg').innerHTML=Object.values(TYPES).map(v=>`<span><i style="background:${v.c}"></i>${esc(v.l)}</span>`).join('');
+function modeAnim(){$('aok').textContent=editEv?'Enregistrer':'Ajouter l’animation';$('aannul').hidden=$('asuppr').hidden=!editEv;$('aok').disabled=$('asuppr').disabled=!ready||busyEv}
+function videAnim(){editEv=null;$('atitre').value=$('alieu').value=$('adeb').value=$('afin').value='';modeAnim()}
+function ouvreAnim(id){const v=allEv().find(x=>x.id===id);if(!v)return;if(v.auto){sayA('Animation importée de DATAtourisme : non modifiable ici. Vous pouvez en ajouter une vous-même ci-dessus.');document.getElementById('anims').scrollIntoView({block:'nearest'});return}editEv=id;$('atype').value=v.type;$('atitre').value=v.titre;$('adeb').value=v.deb;$('afin').value=v.fin===v.deb?'':v.fin;$('alieu').value=v.lieu||'';sayA('Modifiez puis enregistrez.');modeAnim();$('af').scrollIntoView({block:'nearest'})}
+const corpsA=v=>({type:v.type,titre:v.titre,deb:v.deb,fin:v.fin,lieu:v.lieu||'',cree:v.cree});
+const datesA=v=>v.deb===v.fin?court(v.deb):'du '+court(v.deb)+' au '+court(v.fin);
+async function ecritA(fn){busyEv=true;modeAnim();try{await fn();return true}catch(e){sayA(e&&e.code==='refus'?'Enregistrement refusé. Si vous venez d’ajouter les animations, republiez les règles Firebase (regles-firebase.json).':'Enregistrement impossible pour le moment. Vérifiez la connexion.',true);return false}finally{busyEv=false;modeAnim()}}
+function listeAnim(){
+ const auj=iso(new Date()),v=allEv().filter(x=>apast?x.fin<auj:x.fin>=auj).sort((a,b)=>a.deb<b.deb?-1:a.deb>b.deb?1:0);if(apast)v.reverse();
+ $('aul').innerHTML=v.map(x=>`<li><i style="background:${tcol(x.type)}"></i><div><b>${esc(x.titre)}</b><p>${esc(tlab(x.type)+' · '+datesA(x)+(x.lieu?' · '+x.lieu:''))}</p></div>${x.auto?'<span class="src">DATAtourisme</span>':`<button data-ev="${esc(x.id)}" aria-label="Modifier ${esc(x.titre)}">Modifier</button>`}</li>`).join('')||`<li style="display:block;color:var(--soft)">${apast?'Aucune animation passée.':'Aucune animation prévue pour l’instant.'}</li>`;
+ $('acredit').hidden=!autoEvs.length;$('acredit').textContent=autoEvs.length?'Animations importées automatiquement : source DATAtourisme (Licence Ouverte), mises à jour chaque semaine.':'';
+ document.querySelector('#anims h2').textContent=apast?'Animations passées':'Animations autour du lac';$('apasses').textContent=apast?'Voir les prochaines':'Voir les animations passées';$('apasses').setAttribute('aria-pressed',apast)}
+$('af').addEventListener('submit',async e=>{e.preventDefault();if(!ready||busyEv)return;
+ const v={type:$('atype').value,titre:$('atitre').value.trim(),deb:$('adeb').value,fin:$('afin').value||$('adeb').value,lieu:$('alieu').value.trim(),cree:(evs.find(x=>x.id===editEv)||{}).cree||Date.now()};
+ if(!TYPES[v.type])return sayA('Choisissez un type.',true);if(!v.titre)return sayA('Indiquez un titre.',true);if(!v.deb)return sayA('Indiquez une date.',true);if(v.fin<v.deb)return sayA('La fin doit suivre le début.',true);
+ const was=editEv,ref=was?db.doc('animations/'+was):db.collection('animations').doc();
+ if(await ecritA(()=>ref.set(corpsA(v)))){const d=dt(v.deb);m=new Date(d.getFullYear(),d.getMonth(),1);videAnim();sayA((was?'Animation modifiée : ':'Animation ajoutée : ')+v.titre+'.')}});
+$('aannul').onclick=()=>{videAnim();sayA('Modification annulée.')};
+$('asuppr').onclick=async()=>{const v=evs.find(x=>x.id===editEv);if(!v)return videAnim();if(await ecritA(()=>db.doc('animations/'+v.id).delete())){videAnim();sayA('Animation supprimée.')}};
+$('apasses').onclick=()=>{apast=!apast;listeAnim()};
+$('aul').onclick=e=>{const b=e.target.closest('button');if(b)ouvreAnim(b.dataset.ev)};
+function abonneAnims(){if(!db)return;db.collection('animations').onSnapshot(q=>{
+  evs=q.docs.map(d=>({id:d.id,...d.data()})).filter(v=>v&&TYPES[v.type]&&/^\d{4}-\d\d-\d\d$/.test(v.deb)&&/^\d{4}-\d\d-\d\d$/.test(v.fin)&&v.fin>=v.deb).map(v=>({...v,titre:String(v.titre||'Animation'),lieu:String(v.lieu||''),cree:Number(v.cree)||0})).sort((a,b)=>a.deb<b.deb?-1:a.deb>b.deb?1:a.cree-b.cree);
+  listeAnim();if(!busy)calendrier()},()=>{})}
+modeAnim();listeAnim();
+async function chargeEvents(){try{const q=await fetch('evenements.json',{cache:'no-cache'});if(!q.ok)return;const l=(await q.json()).evenements||[];autoEvs=l.filter(v=>v&&TYPES[v.type]&&/^\d{4}-\d\d-\d\d$/.test(v.deb)&&/^\d{4}-\d\d-\d\d$/.test(v.fin)&&v.fin>=v.deb).map((v,i)=>({id:'auto:'+(v.id||i),type:v.type,titre:String(v.titre||'Animation'),deb:v.deb,fin:v.fin,lieu:String(v.lieu||''),url:typeof v.url==='string'&&v.url.startsWith('https://')?v.url:'',auto:true,cree:0}));listeAnim();calendrier()}catch{}}
+niveau();
+chargeMeteo();
+chargeEvents();
+addEventListener('hashchange',()=>location.reload());
+start();
+}
+</script></body></html>

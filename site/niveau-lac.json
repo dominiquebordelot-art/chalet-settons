@@ -1,0 +1,7 @@
+{
+  "releves": [
+    {"date": "2026-08-03", "heure": "07h00", "cote": 15.51, "objectif": -138, "moyenne": -76},
+    {"date": "2026-09-02", "cote": 15.04, "moyenne": -85},
+    {"date": "2026-12-18", "heure": "07h00", "cote": 14.7, "objectif": -33, "moyenne": -27}
+  ]
+}
