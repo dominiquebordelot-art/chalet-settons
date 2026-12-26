@@ -1,9 +1,8 @@
-"""Récupère les fêtes et manifestations autour du lac des Settons via l'API
-DATAtourisme et les écrit dans site/evenements.json (lu par la page).
+"""Recupere les fetes et manifestations autour du lac des Settons via l'API
+DATAtourisme et les ecrit dans site/evenements.json (lu par la page).
 
-Clé API via la variable d'environnement DATATOURISME_API_KEY (secret GitHub) :
-jamais affichée. Version avec DIAGNOSTIC : affiche dans le journal la structure
-de la réponse pour pouvoir ajuster la correspondance des champs.
+Cle API via la variable d'environnement DATATOURISME_API_KEY (secret GitHub) :
+jamais affichee.
 """
 import json, os, re, sys, urllib.parse, urllib.request
 from datetime import date, timedelta
@@ -17,10 +16,13 @@ MAX_PAGES = 15
 
 
 def pick(v):
+    """Rend la meilleure chaine d'une valeur (texte, liste, ou dict {@fr:...})."""
     if v is None:
         return ""
     if isinstance(v, str):
         return v.strip()
+    if isinstance(v, (int, float)):
+        return str(v)
     if isinstance(v, list):
         for x in v:
             s = pick(x)
@@ -28,13 +30,16 @@ def pick(v):
                 return s
         return ""
     if isinstance(v, dict):
-        for k in ("fr", "@value", "value", "label", "rdfs:label"):
-            if k in v:
+        for k in ("@fr", "fr", "@value", "value", "label", "rdfs:label", "@en", "en"):
+            if v.get(k) not in (None, "", [], {}):
                 s = pick(v[k])
                 if s:
                     return s
-        if v.get("@language") in (None, "fr") and "@value" in v:
-            return pick(v["@value"])
+        for k, val in v.items(): # toute cle de langue @xx
+            if isinstance(k, str) and k.startswith("@") and len(k) == 3:
+                s = pick(val)
+                if s:
+                    return s
         return ""
     return str(v)
 
@@ -56,8 +61,10 @@ def isodate(s):
 
 
 def dates_of(obj):
-    cand = first(obj, "takesPlaceAt", "schema:takesPlaceAt", "nextOpeningDates", "openingHoursSpecification")
+    """Debut/fin a partir des creneaux datatourisme. Rend ('','') si non date."""
     debs, fins = [], []
+    cand = first(obj, "takesPlaceAt", "schema:takesPlaceAt", "nextOpeningDates",
+                 "openingHoursSpecification")
     if isinstance(cand, dict):
         cand = [cand]
     if isinstance(cand, list):
@@ -67,12 +74,14 @@ def dates_of(obj):
             d = isodate(pick(first(p, "startDate", "schema:startDate", "validFrom")))
             f = isodate(pick(first(p, "endDate", "schema:endDate", "validThrough"))) or d
             if d:
-                debs.append(d); fins.append(f or d)
+                debs.append(d)
+                fins.append(f or d)
     if not debs:
         d = isodate(pick(first(obj, "startDate", "schema:startDate")))
         f = isodate(pick(first(obj, "endDate", "schema:endDate"))) or d
         if d:
-            debs.append(d); fins.append(f)
+            debs.append(d)
+            fins.append(f)
     if not debs:
         return "", ""
     return min(debs), max(fins)
@@ -83,48 +92,57 @@ def city_of(obj):
     if isinstance(loc, list):
         loc = loc[0] if loc else None
     if isinstance(loc, dict):
-        addr = first(loc, "schema:address", "address")
+        addr = first(loc, "address", "schema:address")
         if isinstance(addr, list):
             addr = addr[0] if addr else None
         if isinstance(addr, dict):
-            c = deep_label(addr, "schema:addressLocality", "addressLocality")
+            c = pick(first(addr, "addressLocality", "schema:addressLocality"))
             if c:
                 return c
             city = first(addr, "hasAddressCity")
+            if isinstance(city, list):
+                city = city[0] if city else None
             if isinstance(city, dict):
-                return deep_label(city, "rdfs:label", "label", "name")
+                return deep_label(city, "label", "rdfs:label", "name")
     return ""
 
 
 def url_of(obj):
-    for k in ("hasBookingContact", "hasContact", "foaf:homepage", "schema:url", "url"):
-        v = first(obj, k)
-        u = pick(v) if not isinstance(v, (dict, list)) else pick(first(v if isinstance(v, dict) else (v[0] if v else {}), "foaf:homepage", "schema:url", "url"))
-        if isinstance(u, str) and u.startswith("https://"):
-            return u
+    sources = [obj]
+    for k in ("hasContact", "hasBookingContact", "hasBeenCreatedBy"):
+        c = first(obj, k)
+        if isinstance(c, list):
+            sources += [x for x in c if isinstance(x, dict)]
+        elif isinstance(c, dict):
+            sources.append(c)
+    for s in sources:
+        for k in ("homepage", "foaf:homepage", "schema:url", "url", "hasRelatedWebPage"):
+            u = pick(first(s, k))
+            if isinstance(u, str) and u.startswith("http"):
+                return u
     return ""
 
 
-KW = [("broc", ("vide-grenier", "vide grenier", "brocante", "puces", "troc")),
-      ("marche", ("marché", "marche de noel", "marché de noël")),
+KW = [("broc", ("vide-grenier", "vide grenier", "brocante", "puces", "troc", "deballage")),
+      ("marche", ("marché", "marche de noel", "marché de noël", "marche hebdo")),
       ("foire", ("foire", "salon", "comice")),
-      ("fete", ("fête", "festival", "fete", "concert", "animation", "feu d"))]
-TYPE_TOKENS = [("broc", ("SaleEvent", "FleaMarket", "GarageSale", "Brocante")),
+      ("fete", ("fête", "festival", "fete", "concert", "animation", "feu d", "bal"))]
+TYPE_TOKENS = [("broc", ("FleaMarket", "GarageSale", "Brocante")),
                ("foire", ("FairOrShow", "TradeFair", "Fair", "Exhibition")),
                ("marche", ("Market",)),
-               ("fete", ("Festival", "Celebration", "ShowEvent", "LocalAnimation", "SportsEvent", "Concert"))]
+               ("fete", ("Festival", "Celebration", "ShowEvent", "LocalAnimation",
+                         "SportsEvent", "Concert", "TheaterEvent"))]
 
 
 def types_of(obj):
-    t = first(obj, "@type", "rdf:type", "type", "types")
-    out = []
+    t = first(obj, "type", "@type", "rdf:type", "types")
     if isinstance(t, str):
-        out = [t]
-    elif isinstance(t, list):
-        out = [pick(x) if isinstance(x, dict) else str(x) for x in t]
-    elif isinstance(t, dict):
-        out = [pick(t)]
-    return " ".join(out)
+        return t
+    if isinstance(t, list):
+        return " ".join(pick(x) if isinstance(x, dict) else str(x) for x in t)
+    if isinstance(t, dict):
+        return pick(t)
+    return ""
 
 
 def categorize(titre, obj):
@@ -132,76 +150,62 @@ def categorize(titre, obj):
     for typ, kws in KW:
         if any(k in low for k in kws):
             return typ
-    toks = types_of(obj).lower()
+    toks = types_of(obj)
     for typ, tks in TYPE_TOKENS:
-        if any(tk.lower() in toks for tk in tks):
+        if any(tk in toks for tk in tks):
             return typ
     return "fete"
 
 
 def fetch(url, key):
-    req = urllib.request.Request(url, headers={"X-API-Key": key, "Accept": "application/json",
-                                               "User-Agent": "calendrier-chalet-settons (usage familial)"})
+    req = urllib.request.Request(url, headers={
+        "X-API-Key": key, "Accept": "application/json",
+        "User-Agent": "calendrier-chalet-settons (usage familial)"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.status, json.loads(r.read().decode("utf-8", "replace"))
-
-
-def objects_of(data):
-    for k in ("objects", "member", "hydra:member", "data", "results", "@graph"):
-        v = data.get(k) if isinstance(data, dict) else None
-        if isinstance(v, list):
-            return k, v
-    return None, []
 
 
 def main():
     key = os.environ.get("DATATOURISME_API_KEY", "").strip()
     if not key:
-        sys.exit("DATATOURISME_API_KEY absente : ajoutez-la dans les secrets du depot GitHub.")
-    params = {"geo_distance": f"{LAT},{LON},{RAYON}", "lang": "fr", "page_size": "100", "page": "1"}
+        sys.exit("DATATOURISME_API_KEY absente : ajoutez-la dans les secrets du depot.")
+    params = {"geo_distance": f"{LAT},{LON},{RAYON}", "lang": "fr",
+              "page_size": "100", "page": "1"}
     url = BASE + "?" + urllib.parse.urlencode(params)
     today = date.today().isoformat()
-    vus, out, pages, diag = set(), [], 0, True
+    vus, out, pages, premier = set(), [], 0, None
     while url and pages < MAX_PAGES:
         pages += 1
-        status, data = fetch(url, key)
-        key_obj, objs = objects_of(data)
-        if diag:
-            diag = False
-            print("=== DIAGNOSTIC (1re page) ===")
-            print("HTTP:", status)
-            print("cles de la reponse:", list(data)[:12] if isinstance(data, dict) else type(data).__name__)
-            print("objets trouves sous la cle:", key_obj, "->", len(objs))
-            if objs and isinstance(objs[0], dict):
-                print("cles du 1er objet:", list(objs[0])[:40])
-                print("1er objet (extrait):", json.dumps(objs[0], ensure_ascii=False)[:1800])
-            else:
-                print("reponse (extrait):", json.dumps(data, ensure_ascii=False)[:1800])
-            print("=== FIN DIAGNOSTIC ===")
+        _, data = fetch(url, key)
+        objs = data.get("objects") if isinstance(data, dict) else None
+        if not isinstance(objs, list):
+            objs = []
         for o in objs:
             if not isinstance(o, dict):
                 continue
-            try:
-                titre = deep_label(o, "rdfs:label", "label", "schema:name", "name", "title")
-                deb, fin = dates_of(o)
-                if not titre or not deb or fin < today or deb > HORIZON:
-                    continue
-                k = (titre.lower(), deb)
-                if k in vus:
-                    continue
-                vus.add(k)
-                out.append({"id": "dt" + str(len(out) + 1), "type": categorize(titre, o),
-                            "titre": titre[:80], "deb": deb, "fin": fin,
-                            "lieu": city_of(o)[:80], "url": url_of(o)})
-            except Exception as e:
-                print("objet ignore:", e)
+            if premier is None:
+                premier = o
+            titre = deep_label(o, "label", "rdfs:label", "schema:name", "name", "title")
+            deb, fin = dates_of(o)
+            if not titre or not deb or fin < today or deb > HORIZON:
+                continue
+            cle = (titre.lower(), deb)
+            if cle in vus:
+                continue
+            vus.add(cle)
+            out.append({"id": "dt" + str(len(out) + 1), "type": categorize(titre, o),
+                        "titre": titre[:90], "deb": deb, "fin": fin,
+                        "lieu": city_of(o)[:80], "url": url_of(o)})
         meta = data.get("meta") or {}
-        nxt = meta.get("next") or (data.get("hydra:view") or {}).get("hydra:next")
+        nxt = meta.get("next")
         url = nxt if nxt and nxt != url else None
     out.sort(key=lambda v: (v["deb"], v["titre"]))
+    if not out and premier is not None: # aide au diagnostic si 0 resultat
+        print("Aucun evenement date retenu. 1er objet (extrait):",
+              json.dumps(premier, ensure_ascii=False)[:2500])
     FICHIER.write_text(json.dumps({"maj": today, "source": "DATAtourisme",
-                                   "licence": "Licence Ouverte Etalab 2.0", "evenements": out},
-                                  ensure_ascii=False, indent=1), "utf-8")
+                                   "licence": "Licence Ouverte Etalab 2.0",
+                                   "evenements": out}, ensure_ascii=False, indent=1), "utf-8")
     print(f"{len(out)} animations ecrites ({pages} page(s) lue(s)).")
 
 
