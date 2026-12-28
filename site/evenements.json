@@ -1,17 +1,8 @@
 {
- "maj": "2026-12-27",
+ "maj": "2026-12-28",
  "source": "DATAtourisme",
  "licence": "Licence Ouverte Etalab 2.0",
  "evenements": [
-  {
-   "id": "dt59",
-   "type": "fete",
-   "titre": "Récital chant et orgue",
-   "deb": "2026-12-27",
-   "fin": "2026-12-27",
-   "lieu": "Saint-Léger-Vauban",
-   "url": ""
-  },
   {
    "id": "dt36",
    "type": "fete",
@@ -22,7 +13,7 @@
    "url": "https://route71.fr/"
   },
   {
-   "id": "dt80",
+   "id": "dt79",
    "type": "fete",
    "titre": "Réveillon de la St Sylvestre",
    "deb": "2026-12-31",
@@ -40,7 +31,7 @@
    "url": "https://www.rivesdumorvan.fr/"
   },
   {
-   "id": "dt71",
+   "id": "dt70",
    "type": "fete",
    "titre": "Cyanographie",
    "deb": "2027-01-09",
@@ -49,7 +40,7 @@
    "url": "https://www.morvansommetsetgrandslacs.com/"
   },
   {
-   "id": "dt60",
+   "id": "dt59",
    "type": "fete",
    "titre": "L'Heure du conte",
    "deb": "2027-01-09",
@@ -58,7 +49,7 @@
    "url": ""
   },
   {
-   "id": "dt66",
+   "id": "dt65",
    "type": "fete",
    "titre": "Soirée Toutes générations",
    "deb": "2027-01-09",
@@ -67,7 +58,7 @@
    "url": "https://www.morvansommetsetgrandslacs.com/"
   },
   {
-   "id": "dt75",
+   "id": "dt74",
    "type": "fete",
    "titre": "Journée \"navette\" sur le spot VTT de Breuil",
    "deb": "2027-01-10",
@@ -130,7 +121,7 @@
    "url": "https://www.facebook.com/OfficedeTourismeduGrandAutunoisMorvan/?locale=fr_FR"
   },
   {
-   "id": "dt68",
+   "id": "dt67",
    "type": "fete",
    "titre": "Club Oenologie",
    "deb": "2027-01-23",
@@ -211,7 +202,7 @@
    "url": "https://moutonzebre.fr/"
   },
   {
-   "id": "dt72",
+   "id": "dt71",
    "type": "fete",
    "titre": "Cyanographie",
    "deb": "2027-02-13",
@@ -238,7 +229,7 @@
    "url": "https://www.facebook.com/OfficedeTourismeduGrandAutunoisMorvan/?locale=fr_FR"
   },
   {
-   "id": "dt61",
+   "id": "dt60",
    "type": "fete",
    "titre": "L'Heure du conte",
    "deb": "2027-02-20",
@@ -256,7 +247,7 @@
    "url": "https://www.facebook.com/OfficedeTourismeduGrandAutunoisMorvan/?locale=fr_FR"
   },
   {
-   "id": "dt82",
+   "id": "dt81",
    "type": "fete",
    "titre": "Tintin Challenger",
    "deb": "2027-02-26",
@@ -265,7 +256,7 @@
    "url": "https://www.bamccgam.fr/"
   },
   {
-   "id": "dt76",
+   "id": "dt75",
    "type": "fete",
    "titre": "Journée \"navette\" sur le spot VTT de Breuil",
    "deb": "2027-02-28",
@@ -310,7 +301,7 @@
    "url": "https://www.morvansommetsetgrandslacs.com/"
   },
   {
-   "id": "dt69",
+   "id": "dt68",
    "type": "fete",
    "titre": "Club Oenologie",
    "deb": "2027-03-13",
@@ -319,7 +310,7 @@
    "url": "https://www.morvansommetsetgrandslacs.com/"
   },
   {
-   "id": "dt73",
+   "id": "dt72",
    "type": "fete",
    "titre": "Cyanographie",
    "deb": "2027-03-13",
@@ -328,7 +319,7 @@
    "url": "https://www.morvansommetsetgrandslacs.com/"
   },
   {
-   "id": "dt62",
+   "id": "dt61",
    "type": "fete",
    "titre": "L'Heure du conte",
    "deb": "2027-03-13",
@@ -337,7 +328,7 @@
    "url": ""
   },
   {
-   "id": "dt77",
+   "id": "dt76",
    "type": "fete",
    "titre": "Journée \"navette\" sur le spot VTT de Breuil",
    "deb": "2027-03-14",
@@ -418,7 +409,7 @@
    "url": "https://www.morvansommetsetgrandslacs.com/"
   },
   {
-   "id": "dt78",
+   "id": "dt77",
    "type": "fete",
    "titre": "A l'assaut du Moussu ! Visite de la forêt du Beuvray réservée aux enfants.",
    "deb": "2027-04-10",
@@ -427,7 +418,7 @@
    "url": "https://www.bibracte.fr/"
   },
   {
-   "id": "dt74",
+   "id": "dt73",
    "type": "fete",
    "titre": "Cyanographie",
    "deb": "2027-04-10",
@@ -445,7 +436,7 @@
    "url": "https://www.instagram.com/musee_bibracte/"
   },
   {
-   "id": "dt63",
+   "id": "dt62",
    "type": "fete",
    "titre": "L'Heure du conte",
    "deb": "2027-04-10",
@@ -517,7 +508,7 @@
    "url": "https://moutonzebre.fr/"
   },
   {
-   "id": "dt70",
+   "id": "dt69",
    "type": "fete",
    "titre": "Club Oenologie",
    "deb": "2027-04-17",
@@ -598,7 +589,7 @@
    "url": ""
   },
   {
-   "id": "dt64",
+   "id": "dt63",
    "type": "fete",
    "titre": "L'Heure du conte",
    "deb": "2027-05-15",
@@ -634,7 +625,7 @@
    "url": "https://www.facebook.com/p/Comite-Animation-Igornay-100079037685387/"
   },
   {
-   "id": "dt65",
+   "id": "dt64",
    "type": "fete",
    "titre": "L'Heure du conte",
    "deb": "2027-06-12",
@@ -697,7 +688,7 @@
    "url": ""
   },
   {
-   "id": "dt67",
+   "id": "dt66",
    "type": "fete",
    "titre": "Stage Trail Morvan juillet 2027",
    "deb": "2027-07-14",
@@ -724,7 +715,7 @@
    "url": ""
   },
   {
-   "id": "dt81",
+   "id": "dt80",
    "type": "fete",
    "titre": "FORMATION Bien-être / Sante-Environnement et Transition",
    "deb": "2027-09-23",
@@ -733,7 +724,7 @@
    "url": ""
   },
   {
-   "id": "dt79",
+   "id": "dt78",
    "type": "fete",
    "titre": "A l'assaut du Moussu ! Visite de la forêt du Beuvray réservée aux enfants.",
    "deb": "2027-10-23",
