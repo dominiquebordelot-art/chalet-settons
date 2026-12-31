@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30",
+ "maj": "2026-12-31",
  "source": "DATAtourisme",
  "licence": "Licence Ouverte Etalab 2.0",
  "evenements": [
@@ -18,6 +18,15 @@
    "titre": "Réveillon du 31 décembre",
    "deb": "2026-12-31",
    "fin": "2026-12-31",
+   "lieu": "Moulins-Engilbert",
+   "url": "https://www.rivesdumorvan.fr/"
+  },
+  {
+   "id": "dt80",
+   "type": "fete",
+   "titre": "Conférence : \"La Maladie et le deuil\"",
+   "deb": "2027-01-07",
+   "fin": "2027-01-07",
    "lieu": "Moulins-Engilbert",
    "url": "https://www.rivesdumorvan.fr/"
   },
@@ -238,7 +247,7 @@
    "url": "https://www.facebook.com/OfficedeTourismeduGrandAutunoisMorvan/?locale=fr_FR"
   },
   {
-   "id": "dt80",
+   "id": "dt81",
    "type": "fete",
    "titre": "Tintin Challenger",
    "deb": "2027-02-26",
