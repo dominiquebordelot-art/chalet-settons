@@ -1,19 +1,10 @@
 {
- "maj": "2027-01-01",
+ "maj": "2027-01-02",
  "source": "DATAtourisme",
  "licence": "Licence Ouverte Etalab 2.0",
  "evenements": [
   {
-   "id": "dt80",
-   "type": "fete",
-   "titre": "Réveillon de la St Sylvestre",
-   "deb": "2026-12-31",
-   "fin": "2027-01-01",
-   "lieu": "Quarré-les-Tombes",
-   "url": ""
-  },
-  {
-   "id": "dt82",
+   "id": "dt81",
    "type": "fete",
    "titre": "Conférence : \"La Maladie et le deuil\"",
    "deb": "2027-01-07",
@@ -139,7 +130,7 @@
    "url": "https://www.rivesdumorvan.fr/"
   },
   {
-   "id": "dt84",
+   "id": "dt83",
    "type": "fete",
    "titre": "Book Club",
    "deb": "2027-01-26",
@@ -274,7 +265,7 @@
    "url": "https://www.facebook.com/OfficedeTourismeduGrandAutunoisMorvan/?locale=fr_FR"
   },
   {
-   "id": "dt83",
+   "id": "dt82",
    "type": "fete",
    "titre": "Tintin Challenger",
    "deb": "2027-02-26",
@@ -742,7 +733,7 @@
    "url": ""
   },
   {
-   "id": "dt81",
+   "id": "dt80",
    "type": "fete",
    "titre": "FORMATION Bien-être / Sante-Environnement et Transition",
    "deb": "2027-09-23",
